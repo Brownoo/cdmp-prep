@@ -11,7 +11,7 @@ import { hash, allocate, tier } from './lib/core.js';
 
   // Question bank: correct answer is option 0 in source; options are shuffled at display time.
   const QB = [];
-  Object.entries(QRAW).forEach(([k, list]) => list.forEach(([q, o, e]) => QB.push({ id: k + '_' + hash(q), k, q, o, e })));
+  Object.entries(QRAW).forEach(([k, list]) => list.forEach(([q, o, e, ref]) => QB.push({ id: k + '_' + hash(q), k, q, o, e, ref })));
   const QI = Object.fromEntries(QB.map(q => [q.id, q]));
   const CARDS = [];
   Object.entries(NOTES).forEach(([k, n]) => n.concepts.forEach(([f, b]) => CARDS.push({ id: k + '_' + hash(f), k, f, b })));
@@ -27,6 +27,7 @@ import { hash, allocate, tier } from './lib/core.js';
   // ---------- utils ----------
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const refTag = q => q.ref ? ` <span class="ref">DMBOK2 Ch ${esc(q.ref)}</span>` : '';
   const pct = (c, t) => t ? Math.round(c / t * 100) : 0;
   const perm = n => shuffle([...Array(n).keys()]);
   const fmtTime = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
@@ -281,7 +282,7 @@ import { hash, allocate, tier } from './lib/core.js';
           if (done) { if (oi === 0) cls = 'right'; else if (oi === P.picked) cls = 'wrong'; }
           return `<button class="opt ${cls}" data-act="p-pick" data-o="${oi}" ${done ? 'disabled' : ''}><span class="l">${L[pos]}</span><span>${esc(q.o[oi])}</span></button>`;
         }).join('')}</div>
-        ${done ? `<div class="explain"><strong>${correct ? 'Correct.' : 'Incorrect — the answer is ' + L[ord.indexOf(0)] + '.'}</strong> ${esc(q.e)}</div>
+        ${done ? `<div class="explain"><strong>${correct ? 'Correct.' : 'Incorrect — the answer is ' + L[ord.indexOf(0)] + '.'}</strong> ${esc(q.e)}${refTag(q)}</div>
         <div class="qfoot"><a class="btn ghost sm" href="#/study/${q.k}">Review ${esc(a.name)} notes</a><button class="btn primary" data-act="p-next">${P.i + 1 < P.qs.length ? 'Next question' : 'See results'} →</button></div>`
         : `<div class="qfoot"><span class="small muted hide-sm">Keys: <span class="kbd">1</span>–<span class="kbd">5</span> or <span class="kbd">A</span>–<span class="kbd">E</span> to answer, <span class="kbd">Enter</span> for next</span></div>`}
       </div>`);
@@ -482,7 +483,7 @@ import { hash, allocate, tier } from './lib/core.js';
       ${resp >= 0 && !ok ? `<div class="a no">Your answer: ${L[ord.indexOf(resp)]}. ${esc(q.o[resp])}</div>` : ''}
       ${resp === -1 ? `<div class="a no">Not answered</div>` : ''}
       <div class="a ok">${ok ? 'Your answer (correct)' : 'Correct answer'}: ${L[ord.indexOf(0)]}. ${esc(q.o[0])}</div>
-      <div class="small muted" style="margin-top:6px">${esc(q.e)}</div>
+      <div class="small muted" style="margin-top:6px">${esc(q.e)}${refTag(q)}</div>
     </div>`;
   }
 

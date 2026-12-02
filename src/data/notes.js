@@ -13,11 +13,11 @@ export const NOTES = {
       ['DAMA Wheel', 'The DAMA-DMBOK framework diagram: Data Governance sits at the centre, surrounded by the ten other knowledge areas it guides.'],
       ['Environmental Factors Hexagon', 'Shows the relationship between people, process and technology: Goals & Principles, Organization & Culture, Activities, Deliverables, Roles & Responsibilities, Techniques, Tools.'],
       ['Context Diagram', 'The per-knowledge-area template: Definition, Goals, Business Drivers, Inputs, Activities, Deliverables, Suppliers, Participants, Consumers, Techniques, Tools, Metrics.'],
-      ['Strategic Alignment Model', 'Henderson & Venkatraman (1993). Aligns business strategy, IT strategy, organizational infrastructure and IT infrastructure. Basis of the Amsterdam Information Model.'],
+      ['Strategic Alignment Model', 'Henderson & Venkatraman. Relates four domains of strategic choice: business strategy, IT strategy, organizational infrastructure & processes, and IT infrastructure & processes.'],
       ['Amsterdam Information Model', 'Like the Strategic Alignment Model but adds a middle layer for information management (structure and tactics) between business and IT.'],
       ['DMBOK Pyramid (Aiken)', 'Describes how organizations evolve: Phase 1 applications/databases; Phase 2 quality, modeling, architecture; Phase 3 governance-driven practices; Phase 4 advanced analytics and BI.'],
       ['Data lifecycle', 'Plan → Design & Enable → Create/Obtain → Store/Maintain → Use → Enhance → Dispose. Data is created or obtained, used, and eventually archived or purged.'],
-      ['Activity types', 'Each knowledge area\'s activities are tagged Planning (P), Control (C), Development (D) or Operational (O).'],
+      ['Activity types', 'Context-diagram activities are classified as Plan (P), Develop (D), Operate (O), and Control (C). Development activities follow the SDLC.'],
       ['Data as an asset', 'Data is an asset with unique properties: it is not consumed when used, can be copied, and its value should be expressed in economic terms.'],
       ['Metadata dependency', 'Principle: "It takes metadata to manage data." You cannot manage what you cannot describe.']
     ],
@@ -53,7 +53,7 @@ export const NOTES = {
     ]
   },
   gov: {
-    summary: 'Data governance is the exercise of authority, control, and shared decision-making (planning, monitoring, and enforcement) over the management of data assets.',
+    summary: 'Data governance (DG) is the exercise of authority and control (planning, monitoring, and enforcement) over the management of data assets.',
     goals: [
       'Enable an organization to manage data as an asset',
       'Define, approve, communicate, and implement principles, policies, procedures, metrics, tools, and responsibilities for data management',
@@ -68,14 +68,15 @@ export const NOTES = {
       ['Data Governance Steering Committee', 'Primary and highest authority for data governance: oversight, support, and funding.'],
       ['Data Governance Council (DGC)', 'Manages governance initiatives (policies, metrics), issues, and escalations.'],
       ['Data Governance Office (DGO)', 'Ongoing focus on enterprise-level data definitions and data management standards across all knowledge areas.'],
-      ['Operating models', 'Centralized, Replicated (decentralized), and Federated (hybrid: central coordination with business-unit execution).'],
+      ['Operating models', 'Centralized (one DG organization oversees all), Replicated (each business unit adopts the same model and standards), and Federated (one DG organization coordinates multiple business units).'],
       ['Policy vs. standard', 'Policies state the "what" (short, directive). Standards and procedures state the "how".'],
       ['Readiness assessment', 'Assesses data management maturity, capacity to change, collaborative readiness, and business alignment.'],
       ['Business glossary', 'Governance-owned catalogue of business terms, definitions and relationships that drives common understanding.']
     ],
     frameworks: ['DG operating models (centralized / replicated / federated)', 'DG organizational bodies (Steering Committee, Council, Office, Stewardship teams)', 'Issue escalation path', 'DG metrics: value, effectiveness, sustainability'],
     tips: [
-      'The most common driver for data governance is regulatory compliance.',
+      'The most common driver for data governance is regulatory compliance; drivers generally focus on reducing risk or improving processes.',
+      'A DG program must be sustainable, embedded, and measured.',
       'Governance is primarily about organizational and cultural change — not tooling.',
       'Data governance is "embedded", not a one-time project; sustainability is the aim.',
       'Guiding principles: leadership & commitment, strategy, business-driven, shared responsibility, multi-layered, framework-based, principle-based.'
@@ -336,7 +337,7 @@ export const NOTES = {
       ['Six core dimensions (DAMA UK)', 'Completeness, Uniqueness, Timeliness, Validity, Accuracy, Consistency.'],
       ['Accuracy', 'Degree to which data correctly represents real-world entities; measured against an authoritative source.'],
       ['Validity', 'Data values conform to defined syntax: format, type, range, domain.'],
-      ['Timeliness', 'Data is available when expected and needed.'],
+      ['Timeliness', 'The degree to which data represents reality from the required point in time and is available when expected.'],
       ['Currency', 'Degree to which data reflects the current state of the world it models.'],
       ['Consistency', 'Values are represented consistently within and across datasets.'],
       ['Shewhart / Deming cycle', 'Plan-Do-Check-Act: the basis of DMBOK\'s data quality improvement lifecycle.'],

@@ -25,7 +25,8 @@ describe.each(Object.entries(QRAW))('questions: %s', (k, list) => {
     expect(KA.some(a => a.k === k)).toBe(true);
   });
   it('have 4–5 distinct options and an explanation', () => {
-    for (const [q, opts, exp] of list) {
+    for (const [q, opts, exp, ref] of list) {
+      if (ref !== undefined) expect(ref, q).toMatch(/^\d{1,2} §[\d.]+$/);
       expect(q.trim().length, q).toBeGreaterThan(10);
       expect(opts.length, q).toBeGreaterThanOrEqual(4);
       expect(opts.length, q).toBeLessThanOrEqual(5);
@@ -40,6 +41,10 @@ describe.each(Object.entries(QRAW))('questions: %s', (k, list) => {
 
 describe('question bank', () => {
   const all = Object.entries(QRAW).flatMap(([k, l]) => l.map(([q]) => k + '_' + hash(q)));
+  it('has no duplicate question texts', () => {
+    const texts = Object.values(QRAW).flatMap(l => l.map(([q]) => q.trim().toLowerCase()));
+    expect(new Set(texts).size).toBe(texts.length);
+  });
   it('has unique ids', () => {
     expect(new Set(all).size).toBe(all.length);
   });

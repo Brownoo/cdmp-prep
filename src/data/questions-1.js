@@ -1,8 +1,8 @@
 // Original practice questions aligned to DAMA-DMBOK2. Format: [question, [correct, ...distractors], explanation]
 export const gov = [
   ['Which statement best defines data governance according to DMBOK2?',
-   ['The exercise of authority, control, and shared decision-making over the management of data assets', 'The technical administration of databases and storage platforms', 'The process of moving data between systems in a controlled way', 'A set of tools for profiling and cleansing data', 'The design of the enterprise data model'],
-   'DMBOK2 defines data governance as the exercise of authority, control and shared decision-making (planning, monitoring and enforcement) over the management of data assets.'],
+   ['The exercise of authority and control (planning, monitoring, and enforcement) over the management of data assets', 'The technical administration of databases and storage platforms', 'The process of moving data between systems in a controlled way', 'A set of tools for profiling and cleansing data', 'The design of the enterprise data model'],
+   'DMBOK2 defines data governance as the exercise of authority and control (planning, monitoring, and enforcement) over the management of data assets.'],
   ['DMBOK2 compares the relationship between data governance and data management to which pair?',
    ['Auditing and accounting', 'Architecture and construction', 'Sales and marketing', 'Strategy and tactics', 'Development and testing'],
    'Governance ensures data is managed properly, just as auditors oversee accountants without doing the accounting themselves — separation of duties.'],
@@ -29,7 +29,7 @@ export const gov = [
    'Readiness assessments cover data management maturity, capacity to change, collaborative readiness, and business alignment.'],
   ['How do data governance policies differ from standards and procedures?',
    ['Policies describe the "what"; standards and procedures describe the "how"', 'Policies are technical; standards are business-focused', 'Policies are optional; standards are mandatory', 'Policies apply only to IT; standards apply to the business', 'There is no difference; the terms are interchangeable'],
-   'Policies are short directive statements of what must be done; standards and procedures detail how.'],
+   'Policies are few, brief, directive statements of what to do; standards and procedures describe how.'],
   ['What is the most significant challenge in implementing data governance?',
    ['Cultural and organizational change', 'Selecting the right governance tool', 'Choosing a database platform', 'Writing SQL quality checks', 'Building a data warehouse'],
    'Governance is fundamentally about changing behaviour; organizational change management is critical.'],

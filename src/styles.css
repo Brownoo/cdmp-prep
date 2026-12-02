@@ -148,6 +148,7 @@ section { margin-bottom: 40px; }
 .opt:disabled { cursor: default; }
 .explain { margin-top: 18px; padding: 16px 18px; border-left: 2px solid var(--ink-2); background: var(--surface-2); border-radius: 0 8px 8px 0; font-size: 14px; color: var(--ink-2); }
 .explain strong { color: var(--ink); }
+.ref { display: inline-block; margin-left: 6px; font-size: 11px; padding: 1px 7px; border: 1px solid var(--line-2); border-radius: 5px; color: var(--muted); white-space: nowrap; font-family: var(--mono); }
 .qfoot { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
 .progress { height: 3px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 26px; }
 .progress span { display: block; height: 100%; background: var(--ink); transition: width .2s; }
