@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDMP Prep</title>
+<meta name="description" content="Exam preparation platform for the DAMA CDMP Data Management Fundamentals exam: timed mock exams, practice by knowledge area, study notes and flashcards.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('cdmp-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a href="#/" class="brand">CDMP<span>Prep</span></a>
+    <nav class="links" id="links">
+      <a href="#/" data-r="">Dashboard</a>
+      <a href="#/study" data-r="study">Study</a>
+      <a href="#/practice" data-r="practice">Practice</a>
+      <a href="#/exam" data-r="exam">Mock Exam</a>
+      <a href="#/cards" data-r="cards">Flashcards</a>
+      <a href="#/review" data-r="review">Mistakes</a>
+      <a href="#/guide" data-r="guide">Exam Guide</a>
+    </nav>
+    <button class="icon-btn" id="theme" title="Toggle theme" aria-label="Toggle theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="app" class="wrap"></main>
+<footer class="footer">Independent study tool aligned to the DAMA-DMBOK2 structure. Not affiliated with or endorsed by DAMA International. CDMP is a trademark of DAMA International.</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
